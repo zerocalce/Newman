@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Diamond Admin API",
+    "description": "Version v1.2.4 - Diamond Admin API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "auth",
+                "login"
+              ],
+              "query": [],
+              "port": "8086"
+            },
+            "description": "Authenticates an admin user and returns a JWT token for subsequent requests."
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text",
+                "description": "JWT Token"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/v1/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "auth",
+                "refresh"
+              ],
+              "query": [],
+              "port": "8086"
+            },
+            "description": "Refreshes an expired access token using a valid refresh token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text",
+                "description": "JWT Token"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "role",
+                  "value": "",
+                  "description": "Filter by user role"
+                }
+              ],
+              "port": "8086"
+            },
+            "description": "Retrieve a paginated list of users with optional filtering."
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text",
+                "description": "JWT Token"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ],
+              "query": [],
+              "port": "8086"
+            },
+            "description": "Create a new user account."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text",
+                "description": "JWT Token"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/v1/users/%7Bid%7D",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "%7Bid%7D"
+              ],
+              "query": [],
+              "port": "8086"
+            },
+            "description": "Permanently remove a user from the system."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Diamonds",
+      "item": [
+        {
+          "name": "Inventory Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text",
+                "description": "JWT Token"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/v1/diamonds/inventory",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "v1",
+                "diamonds",
+                "inventory"
+              ],
+              "query": [],
+              "port": "8086"
+            },
+            "description": "Get current diamond inventory statistics by cut, clarity, and carat."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
