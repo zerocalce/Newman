@@ -1,18 +1,30 @@
 {
-  "name": "postman",
+  "name": "diamond-admin-api-mock",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Mock server for the Diamond Admin API with comprehensive documentation and testing.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test:docs": "newman run \"Diamond Admin API Local 8086.json\" -r htmlextra --reporter-htmlextra-export ./public/api-docs.html"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "mock-server",
+    "api",
+    "documentation",
+    "postman",
+    "newman"
+  ],
+  "author": "Your Name",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "body-parser": "^2.2.2",
     "express": "^5.2.1",
     "newman-reporter-htmlextra": "^1.23.1"
+  },
+  "devDependencies": {
+    "newman": "^6.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   }
 }
